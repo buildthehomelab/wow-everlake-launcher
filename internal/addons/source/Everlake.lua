@@ -19,4 +19,7 @@ SlashCmdList.EVERLAKE = function(msg)
     if addon.ProfessionsCommand then
         print("/everlake prof — show or hide every profession you know (also opens with the spellbook)")
     end
+    if addon.client == "wowf" then
+        print("/rbank — your reagent bank (deposit at innkeepers and bankers)")
+    end
 end
