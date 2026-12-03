@@ -15,8 +15,15 @@ SlashCmdList.EVERLAKE = function(msg)
         addon.ProfessionsCommand(arg)
         return
     end
+    if cmd == "petloot" and addon.PetLootCommand then
+        addon.PetLootCommand(arg)
+        return
+    end
     print("Everlake — " .. addon.client .. " client " .. addon.version)
     if addon.ProfessionsCommand then
         print("/everlake prof — show or hide every profession you know (also opens with the spellbook)")
+    end
+    if addon.PetLootCommand then
+        print("/everlake petloot [on | off] — your companion loots your kills; alone, opens the settings")
     end
 end
