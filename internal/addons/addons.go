@@ -22,6 +22,9 @@ var professions []byte
 //go:embed source/Overview.lua
 var overview []byte
 
+//go:embed source/ReagentBank.lua
+var reagentBank []byte
+
 //go:embed source/Settings.lua
 var settings []byte
 
@@ -51,8 +54,8 @@ func Package(p pin.Pin) (map[string][]byte, error) {
 		return nil, err
 	}
 	config := fmt.Sprintf("local _, addon = ...\naddon.client = %q\naddon.version = %q\n", p.Product, p.Version)
-	toc := fmt.Sprintf("## Interface: %d\n## Title: Everlake\n## Notes: Everlake client information, a panel with every profession you know, and pet looting on or off\n## Version: 1.0.0\n## SavedVariables: EverlakeDB\nProfile.lua\nEverlake.lua\nProfessions.lua\nOverview.lua\nSettings.lua\n", api)
-	return map[string][]byte{"Everlake.lua": source, "Professions.lua": professions, "Overview.lua": overview, "Settings.lua": settings, "Profile.lua": []byte(config), "Everlake.toc": []byte(toc), ".everlake-package.json": manifest}, nil
+	toc := fmt.Sprintf("## Interface: %d\n## Title: Everlake\n## Notes: Everlake client information, a panel with every profession you know, the reagent bank, and pet looting on or off\n## Version: 1.0.0\n## SavedVariables: EverlakeDB\nProfile.lua\nEverlake.lua\nProfessions.lua\nOverview.lua\nSettings.lua\nReagentBank.lua\n", api)
+	return map[string][]byte{"Everlake.lua": source, "Professions.lua": professions, "Overview.lua": overview, "Settings.lua": settings, "ReagentBank.lua": reagentBank, "Profile.lua": []byte(config), "Everlake.toc": []byte(toc), ".everlake-package.json": manifest}, nil
 }
 
 // Install expects the caller to hold the client install lock. Previous packages
