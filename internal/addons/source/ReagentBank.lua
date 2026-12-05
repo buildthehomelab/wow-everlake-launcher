@@ -822,26 +822,103 @@ end
 
 -- Bags and tooltips -----------------------------------------------------------------------------------------------------
 
-local bagButtons = {}
-local function AddBagButtons()
-    for _, name in ipairs({ "ContainerFrameCombinedBags", "ContainerFrame1" }) do
-        local frame = _G[name]
-        if frame and not bagButtons[name] then
-            local b = CreateFrame("Button", nil, frame)
-            b:SetSize(18, 18)
-            b:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -30, -3)
-            b:SetFrameLevel(frame:GetFrameLevel() + 20)
-            b:SetNormalTexture("Interface\\Icons\\INV_Misc_Bag_10")
-            b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-            b:SetScript("OnClick", Toggle)
-            b:SetScript("OnEnter", function(self)
-                GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-                GameTooltip:SetText("Reagent Bank")
-                GameTooltip:Show()
-            end)
-            b:SetScript("OnLeave", function() GameTooltip:Hide() end)
-            bagButtons[name] = b
+-- One button, moved onto whichever window shows the backpack each time a bag window opens: the combined bags window, or the
+-- separate window holding bag 0 (those windows are reused, so ContainerFrame1 may hold any bag).
+local bagButton
+local function BagButton()
+    if bagButton then return bagButton end
+    local b = CreateFrame("Button", nil, UIParent)
+    b:SetSize(18, 18)
+    b:SetNormalTexture("Interface\\Icons\\INV_Misc_Bag_10")
+    b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+    b:SetScript("OnClick", Toggle)
+    b:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+        GameTooltip:SetText("Reagent Bank")
+        GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    b:Hide()
+    bagButton = b
+    return b
+end
+
+local function BagIdOf(frame)
+    if frame.GetBagID then
+        local ok, id = pcall(frame.GetBagID, frame)
+        if ok and id then return id end
+    end
+    return frame.GetID and frame:GetID()
+end
+
+-- the window that shows the backpack now, if any
+local function BackpackWindow()
+    local combined = _G.ContainerFrameCombinedBags
+    if combined and combined:IsShown() then return combined end
+    for i = 1, (_G.NUM_CONTAINER_FRAMES or 13) do
+        local frame = _G["ContainerFrame" .. i]
+        if frame and frame:IsShown() and BagIdOf(frame) == 0 then return frame end
+    end
+end
+
+local bagHooked = {}
+local PlaceBagButton
+local function HookBagWindows()
+    local frames = { _G.ContainerFrameCombinedBags }
+    for i = 1, (_G.NUM_CONTAINER_FRAMES or 13) do frames[#frames + 1] = _G["ContainerFrame" .. i] end
+    for _, frame in ipairs(frames) do
+        if frame and not bagHooked[frame] then
+            bagHooked[frame] = true
+            frame:HookScript("OnShow", function() C_Timer.After(0, PlaceBagButton) end)
+            frame:HookScript("OnHide", function() C_Timer.After(0, PlaceBagButton) end)
         end
+    end
+end
+
+PlaceBagButton = function()
+    HookBagWindows()
+    local b = BagButton()
+    local frame = BackpackWindow()
+    if not frame then
+        b:Hide()
+        return
+    end
+    b:SetParent(frame)
+    b:ClearAllPoints()
+    -- left of the window's close button when it has one, else in from its top-right corner
+    local close = frame.CloseButton or (frame.GetName and frame:GetName() and _G[frame:GetName() .. "CloseButton"])
+    if close and close.IsShown and close:IsShown() then
+        b:SetPoint("RIGHT", close, "LEFT", -2, 0)
+    else
+        b:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -30, -3)
+    end
+    b:SetFrameStrata(frame:GetFrameStrata())
+    b:SetFrameLevel(frame:GetFrameLevel() + 20)
+    b:Show()
+end
+
+local function AddBagButtons()
+    HookBagWindows()
+    for _, name in ipairs({ "OpenAllBags", "ToggleAllBags", "OpenBackpack", "ToggleBackpack", "OpenBag", "ToggleBag" }) do
+        if type(_G[name]) == "function" then
+            hooksecurefunc(name, function() C_Timer.After(0, PlaceBagButton) end)
+        end
+    end
+    PlaceBagButton()
+end
+
+-- /rbank where: what the bag button found, to tell why it does not show
+local function ReportBagButton()
+    local frame = BackpackWindow()
+    local b = bagButton
+    Print("Backpack window: " .. (frame and (frame:GetName() or "unnamed") or "none open"))
+    Print("ContainerFrameCombinedBags: " .. (_G.ContainerFrameCombinedBags and (_G.ContainerFrameCombinedBags:IsShown() and "shown" or "hidden") or "missing"))
+    if b then
+        local parent = b:GetParent()
+        Print(string.format("Button: shown %s, visible %s, parent %s, level %d, strata %s", tostring(b:IsShown()), tostring(b:IsVisible()),
+            parent and (parent:GetName() or "unnamed") or "none", b:GetFrameLevel(), b:GetFrameStrata()))
+    else
+        Print("Button: not made yet")
     end
 end
 
@@ -923,7 +1000,7 @@ end
 -- walking up to an innkeeper or a banker, or away, with the window open
 if C_Timer and C_Timer.NewTicker then C_Timer.NewTicker(3, AskWhere) end
 
--- /rbank, /rbank deposit, /rbank list, /rbank craft, /rbank reset
+-- /rbank, /rbank deposit, /rbank list, /rbank craft, /rbank reset, /rbank where
 SLASH_EVERLAKERBANK1 = "/rbank"
 SlashCmdList.EVERLAKERBANK = function(msg)
     local cmd = (msg or ""):lower():match("^%s*(%S*)")
@@ -934,6 +1011,8 @@ SlashCmdList.EVERLAKERBANK = function(msg)
     elseif cmd == "list" then
         if not next(DB().list) then Print("The shopping list is empty.") end
         for id, amount in pairs(DB().list) do Print(string.format("%s x%d", ItemLabel(id), amount)) end
+    elseif cmd == "where" then
+        ReportBagButton()
     elseif cmd == "reset" then
         local db = DB()
         db.window, db.craft, db.listPanel = nil, nil, nil
