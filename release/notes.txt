@@ -1,9 +1,7 @@
 Regular launcher update for Windows and macOS, delivered through the launcher's own updater.
 
-The Everlake addon has the reagent bank: one bank of crafting materials for all characters on an account. Open it with /rbank or the button on your bags to browse, search and withdraw from anywhere. Depositing needs an innkeeper or a banker next to you, and nothing is deposited by itself. A panel under the profession window shows what bags and bank hold for a recipe and withdraws what is missing, item tooltips show the stored amount, and a shopping list at the auction house counts off what you buy. It needs a realm that has the reagent bank; on others the window says so.
+The Everlake addon's Reagent Bank button now shows on the bags again: it sits next to the close button of whichever window shows your backpack, the combined bags window included, and moves with it each time the bags open. If it still does not show, /rbank where reports what it found.
 
-The addon also has a settings page (Options, AddOns, Everlake, or /everlake petloot) to turn pet looting on or off, on realms that have pet looting.
-
-Validation: Windows, Linux and macOS test suites, and runs of the reagent bank against stand-in game frames and a stand-in server. Neither feature has been tried in game yet.
+Validation: Windows, Linux and macOS test suites. The button has not been tried in game yet.
 
 Windows executables are unsigned; the Mac app is ad-hoc signed and not notarized. Both platforms and SHA256SUMS.txt are included.
