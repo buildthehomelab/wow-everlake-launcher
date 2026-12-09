@@ -1,7 +1,7 @@
 Regular launcher update for Windows and macOS, delivered through the launcher's own updater.
 
-The Everlake addon's Reagent Bank button now shows on the bags again: it sits next to the close button of whichever window shows your backpack, the combined bags window included, and moves with it each time the bags open. If it still does not show, /rbank where reports what it found.
+The launcher now works with WoW Forever 1.60.1.71346, the client Blizzard released on December 9 with the first raids. Everlake accepts this client from today. The launcher still recognises the 71091 client, so an install that has not updated yet keeps working.
 
-Validation: Windows, Linux and macOS test suites. The button has not been tried in game yet.
+Validation: Windows, Linux and macOS test suites, and the login patch check against the real 71346 Wow.exe.
 
 Windows executables are unsigned; the Mac app is ad-hoc signed and not notarized. Both platforms and SHA256SUMS.txt are included.
