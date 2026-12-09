@@ -1,13 +1,13 @@
 {
   "product": "wowf",
   "region": "us",
-  "version": "1.60.1.71091",
-  "build_id": 71091,
-  "build_config": "3cd52a7a64f9bad078020b1e95af8a00",
-  "cdn_config": "651a4e9b0149724f49856404b405355e",
+  "version": "1.60.1.71346",
+  "build_id": 71346,
+  "build_config": "c92e92629e8cc3b3e5c28db0b6429cc4",
+  "cdn_config": "afe0c8f2e2fb33bce4ea8cf12db89693",
   "cdn_path": "tpr/wow",
   "cdn_hosts": ["level3.blizzard.com", "us.cdn.blizzard.com"],
   "game_folder": "_forever_",
   "flavor": "wowf",
-  "note": "Blizzard's live build since 2026-11-24 (same game data as 71037). The realm must accept it (wow-project-everlake ALSO_ACCEPT_BUILDS with 71091, and a core with the 71091 build_info row: core PR #143). Change it only together with the core, and add the build it replaces to earlier in pin.go."
+  "note": "Blizzard's live build since 2026-12-09 (the first raids; 84 tables change rows against 71091, no map files). The realm must accept it (wow-project-everlake ALSO_ACCEPT_BUILDS with 71346, and a core with the 71346 build_info row: core PR #234). Change it only together with the core, and add the build it replaces to earlier in pin.go."
 }
