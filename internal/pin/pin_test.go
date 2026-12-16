@@ -7,7 +7,7 @@ import (
 
 func TestDefaultPin(t *testing.T) {
 	p := Default()
-	if p.Product != "wowf" || p.GameFolder != "_forever_" || p.Flavor != "wowf" || p.BuildID != 71346 {
+	if p.Product != "wowf" || p.GameFolder != "_forever_" || p.Flavor != "wowf" || p.BuildID != 71427 {
 		t.Errorf("default pin = %+v", p)
 	}
 }
@@ -27,7 +27,10 @@ func TestBlizzardBuilds(t *testing.T) {
 		t.Error("1.60.1.70959, an earlier pin, isn't taken for Blizzard's")
 	}
 	if !Blizzard("3cd52a7a64f9bad078020b1e95af8a00") {
-		t.Error("1.60.1.71091, the pin before this one, isn't taken for Blizzard's")
+		t.Error("1.60.1.71091, an earlier pin, isn't taken for Blizzard's")
+	}
+	if !Blizzard("c92e92629e8cc3b3e5c28db0b6429cc4") {
+		t.Error("1.60.1.71346, the pin before this one, isn't taken for Blizzard's")
 	}
 	if Blizzard("11111111111111111111111111111111") {
 		t.Error("an unknown build config is taken for Blizzard's")
