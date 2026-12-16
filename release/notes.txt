@@ -1,7 +1,7 @@
 Regular launcher update for Windows and macOS, delivered through the launcher's own updater.
 
-The launcher now works with WoW Forever 1.60.1.71346, the client Blizzard released on December 9 with the first raids. Everlake accepts this client from today. The launcher still recognises the 71091 client, so an install that has not updated yet keeps working.
+The launcher now works with WoW Forever 1.60.1.71427, Blizzard's current client. An install on 71346 updates to it. The launcher still recognises 71346 and earlier clients.
 
-Validation: Windows, Linux and macOS test suites, and the login patch check against the real 71346 Wow.exe.
+Validation: Windows, Linux and macOS test suites, and the login patch check against the real 71427 Wow.exe.
 
 Windows executables are unsigned; the Mac app is ad-hoc signed and not notarized. Both platforms and SHA256SUMS.txt are included.
