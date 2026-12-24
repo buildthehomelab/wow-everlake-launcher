@@ -86,6 +86,7 @@ var earlier = map[string]string{
 	"ad887adcf63b8746155dd40e1930b80f": "1.60.1.70959",
 	"3cd52a7a64f9bad078020b1e95af8a00": "1.60.1.71091",
 	"c92e92629e8cc3b3e5c28db0b6429cc4": "1.60.1.71346",
+	"8ef148828ac83e009f604e5db1c4eddb": "1.60.1.71427",
 }
 
 // Blizzard reports whether a build config is one of Blizzard's own Forever builds this launcher pins or pinned,
